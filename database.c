@@ -1,8 +1,19 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "database.h"
+
+int compare_strings(const char *s1, const char *s2) {
+    int i = 0;
+    while (s1[i] != '\0' && s2[i] != '\0' && s1[i] == s2[i]) {
+        i++;
+    }
+    if (s1[i] == '\0' && s2[i] == '\0') return 0;
+    if (s1[i] == '\0') return -1;
+    if (s2[i] == '\0') return 1;
+    if (s1[i] < s2[i]) return -1;
+    return 1;
+}
 
 int trip_time(const train_t *t) {
     int otb = t->h_otb * 60 + t->m_otb;
@@ -92,7 +103,7 @@ train_t *search_record(train_t *trains, int n, int field) {
         printf("Введите пункт отбытия: ");
         scanf("%29s", city);
         for (i = 0; i < n; i++) {
-            if (strcmp(trains[i].punkt_otb, city) == 0) {
+            if (compare_strings(trains[i].punkt_otb, city) == 0) {
                 return &trains[i];
             }
         }
@@ -100,7 +111,7 @@ train_t *search_record(train_t *trains, int n, int field) {
         printf("Введите пункт прибытия: ");
         scanf("%29s", city);
         for (i = 0; i < n; i++) {
-            if (strcmp(trains[i].punkt_prib, city) == 0) {
+            if (compare_strings(trains[i].punkt_prib, city) == 0) {
                 return &trains[i];
             }
         }
@@ -121,13 +132,13 @@ int cmp_num(const void *a, const void *b) {
 int cmp_otb(const void *a, const void *b) {
     const train_t *t1 = (const train_t *)a;
     const train_t *t2 = (const train_t *)b;
-    return strcmp(t1->punkt_otb, t2->punkt_otb);
+    return compare_strings(t1->punkt_otb, t2->punkt_otb);
 }
 
 int cmp_prib(const void *a, const void *b) {
     const train_t *t1 = (const train_t *)a;
     const train_t *t2 = (const train_t *)b;
-    return strcmp(t1->punkt_prib, t2->punkt_prib);
+    return compare_strings(t1->punkt_prib, t2->punkt_prib);
 }
 
 int cmp_time(const void *a, const void *b) {
