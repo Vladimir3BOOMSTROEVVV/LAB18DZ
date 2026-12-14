@@ -5,12 +5,13 @@
 typedef struct {
     int num;              
     char punkt_otb[30];   
-    int h_otb, m_otb;    
+    int h_otb, m_otb;  
     char punkt_prib[30]; 
-    int h_prib, m_prib;
+    int h_prib, m_prib;  
 } train_t;
 
 int trip_time(const train_t *t);
+int compare_strings(const char *s1, const char *s2);
 void print_record(const train_t *t);
 void print_records(const train_t *trains, int n);
 void edit_record(train_t *trains, int n, int index);
