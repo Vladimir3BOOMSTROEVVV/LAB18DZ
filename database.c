@@ -26,10 +26,7 @@ int trip_time(const train_t *t) {
 
 void print_record(const train_t *t) {
     int mins = trip_time(t);
-    printf("Поезд %-5d | %-15s (%02d:%02d) -> %-15s (%02d:%02d) | В пути: %2dч %02dм\n",
-           t->num, t->punkt_otb, t->h_otb, t->m_otb,
-           t->punkt_prib, t->h_prib, t->m_prib,
-           mins / 60, mins % 60);
+    printf("Поезд %-5d | %-15s (%02d:%02d) -> %-15s (%02d:%02d) | В пути: %2dч %02dм\n", t->num, t->punkt_otb, t->h_otb, t->m_otb, t->punkt_prib, t->h_prib, t->m_prib, mins / 60, mins % 60);
 }
 
 void print_records(const train_t *trains, int n) {
@@ -45,10 +42,6 @@ void print_records(const train_t *trains, int n) {
 
 void edit_record(train_t *trains, int n, int index) {
     int field;
-    if (index < 0 || index >= n) {
-        printf("Ошибка: неверный номер записи.\n");
-        return;
-    }
     printf("\nТекущая запись:\n");
     print_record(&trains[index]);
     printf("\nЧто изменить?\n");
@@ -180,11 +173,7 @@ int input_file(const char *filename, train_t *trains) {
         printf("Ошибка открытия файла %s\n", filename);
         return -1;
     }
-    while (n < MAX_RECORDS &&
-           fscanf(f, "%d %29s %d %d %29s %d %d",
-                  &trains[n].num,
-                  trains[n].punkt_otb, &trains[n].h_otb, &trains[n].m_otb,
-                  trains[n].punkt_prib, &trains[n].h_prib, &trains[n].m_prib) == 7) {
+    while (n < MAX_RECORDS && fscanf(f, "%d %29s %d %d %29s %d %d", &trains[n].num, trains[n].punkt_otb, &trains[n].h_otb, &trains[n].m_otb,trains[n].punkt_prib, &trains[n].h_prib, &trains[n].m_prib) == 7) {
         n++;
     }
     fclose(f);
@@ -199,10 +188,7 @@ int output_file(const char *filename, const train_t *trains, int n) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        fprintf(f, "%d %s %02d %02d %s %02d %02d\n",
-                trains[i].num,
-                trains[i].punkt_otb, trains[i].h_otb, trains[i].m_otb,
-                trains[i].punkt_prib, trains[i].h_prib, trains[i].m_prib);
+        fprintf(f, "%d %s %02d %02d %s %02d %02d\n", trains[i].num, trains[i].punkt_otb, trains[i].h_otb, trains[i].m_otb, trains[i].punkt_prib, trains[i].h_prib, trains[i].m_prib);
     }
     fclose(f);
     return 1;
