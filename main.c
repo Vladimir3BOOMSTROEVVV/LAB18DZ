@@ -3,6 +3,7 @@
 #include <locale.h>
 #include "database.h"
 #include <stdlib.h>
+
 void print_menu(void) {
     printf("\nПЕРСОНАЛЬНАЯ БАЗА ДАННЫХ\n");
     printf("1. Загрузить данные из файла\n");
@@ -49,7 +50,6 @@ int main(void) {
                     print_records(trains, n);
                 }
                 break;
-
             case 3: {
                 int num;
                 if (n == 0) {
@@ -79,6 +79,7 @@ int main(void) {
                 printf("3. Пункт прибытия\n");
                 printf("Ваш выбор: ");
                 scanf("%d", &field);
+
                 found = search_record(trains, n, field);
                 if (found != NULL) {
                     printf("\nНайдена запись:\n");
@@ -118,6 +119,7 @@ int main(void) {
             case 0:
                 printf("Работа программы завершена.\n");
                 break;
+
             default:
                 printf("Неизвестная команда. Выберите пункт от 0 до 6.\n");
                 break;
